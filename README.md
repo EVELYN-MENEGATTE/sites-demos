@@ -5,11 +5,18 @@ Templates e prévias de sites de clientes da GabitsDesign. **Nada daqui vai para
 ## Estrutura
 
 ```
+template-basic/  template genérico do plano Site Basic (ver template-basic/LEIA-ME.md)
 template-plus/   template genérico do plano Site Plus (ver template-plus/LEIA-ME.md)
 clientes/        uma pasta por cliente, copiada do template
 ```
 
 ## Nova prévia
+
+Copiar o template do plano contratado:
+
+```bash
+cp -r template-basic clientes/nome-do-cliente
+```
 
 ```bash
 cp -r template-plus clientes/nome-do-cliente

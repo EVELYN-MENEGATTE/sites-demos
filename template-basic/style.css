@@ -1,0 +1,190 @@
+/* =========================================================
+   TEMPLATE SITE BASIC — GabitsDesign
+   Para trocar a cara do site, mexa só neste bloco :root.
+   Regra: UMA cor de ação (--acao), neutros tirados da marca/fotos.
+   Animações discretas (plano Basic): aparecer suave, botões e hover.
+   ========================================================= */
+:root {
+  /* TROCAR: cores */
+  --fundo: #f5f3ef;
+  --alt: #ebe7e0;
+  --tinta: #1d1f22;
+  --tinta-2: #5b5f66;
+  --linha: rgba(29, 31, 34, .14);
+  --escuro: #22262c;
+  --escuro-tinta: #efede8;
+  --acao: #2b4c7e;          /* cor de ação: botões */
+  --acao-tinta: #ffffff;
+  --acao-no-escuro: #b9cbe8; /* acento legível sobre --escuro */
+
+  /* TROCAR: fontes (as mesmas do <link> do Google Fonts) */
+  --f-titulo: "Schibsted Grotesk", system-ui, sans-serif;
+  --f-texto: "Figtree", system-ui, sans-serif;
+  --peso-titulo: 700;
+
+  /* TROCAR: formas */
+  --raio: 14px;
+  --raio-btn: 999px;
+
+  /* não precisa mexer */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --wrap: 1160px;
+  --gut: clamp(16px, 4vw, 40px);
+  --sec: clamp(64px, 9vw, 120px);
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 17px/1.6 var(--f-texto); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--f-titulo); font-weight: var(--peso-titulo); line-height: 1.06; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.4vw, 52px); }
+h3 { font-size: 20px; letter-spacing: -.01em; line-height: 1.25; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+figure { margin: 0; }
+svg { width: 20px; height: 20px; flex: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--acao); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(100% - var(--gut) * 2, var(--wrap)); margin-inline: auto; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pular { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--tinta); color: var(--fundo); padding: 10px 16px; border-radius: 8px; }
+.pular:focus { top: 12px; }
+
+.sec { padding-block: var(--sec); }
+.alt { background: var(--alt); }
+.escura { background: var(--escuro); color: var(--escuro-tinta); --linha: rgba(239, 237, 232, .16); --tinta-2: rgba(239, 237, 232, .72); }
+.sec-cab { display: grid; gap: 12px; align-content: start; }
+.sec-cab p { color: var(--tinta-2); font-size: 18px; max-width: 34ch; }
+
+/* ---------- botões (microinterações do Basic) ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 50px; padding: 0 24px; border-radius: var(--raio-btn);
+  font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap;
+  transition: transform .15s var(--ease), background-color .25s, border-color .25s, color .25s;
+}
+.btn-p { background: var(--acao); color: var(--acao-tinta); }
+.btn-s { border: 1.5px solid var(--linha); }
+.btn-claro { background: var(--escuro-tinta); color: var(--escuro); }
+.btn svg, .wa-flutuante svg, .link-ico svg { transition: transform .3s var(--ease); }
+.btn:active, .wa-flutuante:active { transform: scale(.96); }
+@media (hover: hover) {
+  .btn-p:hover { background: color-mix(in srgb, var(--acao) 86%, #000); }
+  .btn-s:hover { border-color: var(--tinta); }
+  .btn-s:hover svg, .link-ico:hover svg { transform: translateX(3px); }
+  .btn-claro:hover { background: #fff; }
+  .btn-wa:hover svg { transform: rotate(-12deg) scale(1.1); }
+}
+
+/* ---------- topo ---------- */
+.topo { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--fundo) 94%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.topo.rolou { border-color: var(--linha); }
+.topo-in { display: flex; align-items: center; gap: 28px; min-height: 70px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--f-titulo); font-weight: 700; font-size: 19px; margin-right: auto; }
+.marca-sinal { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--acao); color: var(--acao-tinta); font-size: 17px; transition: transform .4s var(--ease); }
+@media (hover: hover) { .marca:hover .marca-sinal { transform: rotate(-10deg); } }
+.nav { display: flex; gap: 28px; }
+.nav a { text-decoration: none; font-weight: 500; font-size: 15px; color: var(--tinta-2); padding: 8px 0; transition: color .2s; }
+.nav a:hover { color: var(--tinta); }
+.topo-cta { min-height: 42px; padding: 0 18px; font-size: 15px; }
+.menu-btn { display: none; width: 44px; height: 44px; position: relative; }
+.menu-btn i { position: absolute; left: 11px; right: 11px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .3s var(--ease); }
+.menu-btn i:first-child { top: 17px; } .menu-btn i:nth-child(2) { top: 25px; }
+.menu-btn[aria-expanded="true"] i:first-child { transform: translateY(4px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] i:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+@media (max-width: 760px) {
+  .menu-btn { display: block; }
+  .topo-cta { display: none; }
+  .nav { position: fixed; inset: 70px 0 auto 0; flex-direction: column; gap: 0; background: var(--fundo); border-bottom: 1px solid var(--linha); padding: 8px var(--gut) 20px; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .3s var(--ease), visibility 0s .3s; }
+  .nav.aberto { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .3s var(--ease); }
+  .nav a { font-size: 20px; font-family: var(--f-titulo); color: var(--tinta); padding: 12px 0; border-bottom: 1px solid var(--linha); }
+}
+
+/* ---------- 1. abertura ---------- */
+.hero { padding-top: clamp(40px, 7vw, 96px); }
+.hero-in { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px clamp(32px, 6vw, 80px); align-items: end; }
+.hero h1 { font-size: clamp(44px, 7vw, 96px); letter-spacing: -.035em; line-height: .98; }
+.hero-lado { display: grid; gap: 22px; }
+.lead { font-size: clamp(18px, 1.5vw, 20px); color: var(--tinta-2); }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.status { font-size: 15px; font-weight: 600; color: var(--acao); }
+.status.fechado { color: var(--tinta-2); }
+.hero-foto { margin-top: clamp(36px, 5vw, 64px); }
+.hero-foto img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: var(--raio); }
+@media (max-width: 760px) {
+  .hero-in { grid-template-columns: 1fr; }
+  .hero-foto img { aspect-ratio: 4 / 3; }
+}
+/* entrada simples (Basic): aparecer suave */
+.js .hero h1, .js .hero-lado, .js .hero-foto { opacity: 0; transform: translateY(12px); animation: aparece .8s var(--ease) forwards; }
+.js .hero-lado { animation-delay: .15s; }
+.js .hero-foto { animation-delay: .3s; }
+@keyframes aparece { to { opacity: 1; transform: none; } }
+
+/* ---------- 2. serviços ---------- */
+.serv-in { display: grid; grid-template-columns: .8fr 1.2fr; gap: 32px clamp(32px, 6vw, 96px); }
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 22px 0; border-top: 1px solid var(--linha); }
+.lista li:last-child { border-bottom: 1px solid var(--linha); }
+.lista h3 { margin-bottom: 4px; }
+.lista p { color: var(--tinta-2); font-size: 16px; }
+.preco { font-family: var(--f-titulo); font-weight: 700; font-size: 19px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.serv-cta { grid-column: 2; justify-self: start; }
+@media (max-width: 760px) { .serv-in { grid-template-columns: 1fr; } .serv-cta { grid-column: auto; } }
+
+/* ---------- 3. sobre ---------- */
+.sobre-in { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.sobre-foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio); transition: transform .6s var(--ease); }
+.sobre-txt { display: grid; gap: 18px; }
+.sobre-txt h2 { margin-bottom: 6px; }
+.sobre-txt p { color: var(--tinta-2); max-width: 54ch; }
+@media (max-width: 760px) { .sobre-in { grid-template-columns: 1fr; } .sobre-foto img { aspect-ratio: 5 / 4; } }
+
+/* ---------- 4. diferenciais ---------- */
+.dif-tit { max-width: 16ch; margin-bottom: clamp(32px, 5vw, 56px); }
+.dif-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px clamp(24px, 4vw, 56px); }
+.dif-lista li { display: grid; gap: 8px; align-content: start; padding-top: 20px; border-top: 2px solid var(--tinta); }
+.dif-lista p { color: var(--tinta-2); }
+
+/* ---------- 5. contato ---------- */
+.contato-in { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 40px clamp(32px, 5vw, 72px); align-items: start; }
+.contato-cab { display: grid; gap: 16px; justify-items: start; }
+.contato-cab p { color: var(--tinta-2); font-size: 18px; margin-bottom: 8px; }
+.contato-bloco { display: grid; gap: 14px; justify-items: start; }
+.contato-bloco h3 { font-size: 15px; font-family: var(--f-texto); font-weight: 600; letter-spacing: .02em; color: var(--tinta-2); }
+.redes-tit { margin-top: 14px; }
+.horarios { border-collapse: collapse; width: 100%; font-size: 16px; }
+.horarios th, .horarios td { padding: 7px 0; text-align: left; font-weight: 400; border-bottom: 1px solid var(--linha); }
+.horarios td { text-align: right; color: var(--tinta-2); }
+.horarios .hoje th, .horarios .hoje td { font-weight: 700; color: var(--acao-no-escuro); }
+address { font-style: normal; line-height: 1.7; }
+.link-ico { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; color: var(--acao-no-escuro); }
+@media (max-width: 960px) { .contato-in { grid-template-columns: 1fr 1fr; } .contato-cab { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .contato-in { grid-template-columns: 1fr; } }
+
+/* ---------- rodapé ---------- */
+.rodape { padding-block: 40px 104px; }
+.rodape-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.rodape .marca { margin-right: 0; }
+.cred { font-size: 14px; color: var(--tinta-2); }
+
+/* ---------- WhatsApp flutuante ---------- */
+.wa-flutuante { position: fixed; right: 18px; bottom: 18px; z-index: 40; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--acao); color: var(--acao-tinta); box-shadow: 0 10px 26px -8px rgba(0, 0, 0, .35); transition: transform .15s var(--ease); }
+.wa-flutuante svg { width: 28px; height: 28px; }
+@media (hover: hover) { .wa-flutuante:hover svg { transform: rotate(-12deg) scale(1.08); } }
+
+/* ---------- entrada ao rolar (simples, sem sequência) ---------- */
+.js .rv { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .rv.in { opacity: 1; transform: none; }
+
+/* ---------- toque ---------- */
+@media (pointer: coarse) { .nav a { min-height: 44px; } }
+
+/* ---------- movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-property: opacity, color, background-color, border-color !important; transition-duration: .15s !important; transition-delay: 0s !important; }
+  .js .hero h1, .js .hero-lado, .js .hero-foto, .js .rv { opacity: 1; transform: none; }
+}
