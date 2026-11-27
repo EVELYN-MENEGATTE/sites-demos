@@ -1,0 +1,20 @@
+# Sites demos — GabitsDesign
+
+Templates e prévias de sites de clientes da GabitsDesign. **Nada daqui vai para o ar** no gabitsdesign.com.br: o site oficial fica no repositório GabitsDesign-Site.
+
+## Estrutura
+
+```
+template-plus/   template genérico do plano Site Plus (ver template-plus/LEIA-ME.md)
+clientes/        uma pasta por cliente, copiada do template
+```
+
+## Nova prévia
+
+```bash
+cp -r template-plus clientes/nome-do-cliente
+```
+
+Depois trocar textos (comentários `TROCAR`), fotos em `img/` (mesmos nomes), o bloco `:root` do `style.css` e os dados da tag `<body>`. Para ver no computador, abrir o `index.html` no navegador ou rodar `python3 -m http.server` dentro da pasta.
+
+O que cabe em cada plano está no [PLANOS.md](https://github.com/EVELYN-MENEGATTE/GabitsDesign-Site/blob/main/PLANOS.md) do site.
