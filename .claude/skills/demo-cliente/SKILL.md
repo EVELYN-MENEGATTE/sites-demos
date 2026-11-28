@@ -9,12 +9,23 @@ Você monta a **prévia** do site de um cliente copiando um template já aprovad
 
 Responda sempre em português do Brasil, em frases curtas.
 
+## 0. Achar o repositório sites-demos
+
+A skill funciona em qualquer conversa ou pasta, mas os templates moram no repositório **EVELYN-MENEGATTE/sites-demos** (GitHub). Antes de tudo:
+
+1. Se a pasta atual (ou uma pasta irmã/acima) já é o `sites-demos` (tem `template-plus/` e `clientes/`), use-a.
+2. Senão, se existir a ferramenta `add_repo` (sessões do Claude Code na nuvem), chame-a com `owner: EVELYN-MENEGATTE`, `repo: sites-demos`, `access: push` e faça o clone que ela indicar.
+3. Senão, rode `git clone https://github.com/EVELYN-MENEGATTE/sites-demos.git` numa pasta de trabalho.
+4. Sem acesso ao GitHub (ex.: conversa sem terminal): diga em uma linha que precisa do repositório e peça para a pessoa abrir uma sessão do Claude Code com o sites-demos, ou anexar os arquivos do template. Não recrie o template de memória.
+
+Daqui em diante, todos os caminhos (`template-…`, `clientes/…`) são relativos à raiz do `sites-demos`. Os scripts estão na pasta `scripts/` ao lado deste SKILL.md; se não os achar, use os de `sites-demos/.claude/skills/demo-cliente/scripts/`. O resumo dos planos está em `referencias/planos.md`.
+
 ## Regras que nunca mudam
 
 - **O template é o modelo aprovado.** Troque textos, fotos, cores, fontes e dados. Não mexa em `script.js` (`assets/script.js` no Pro) nem na estrutura de layout. Seções e páginas podem ser apagadas ou duplicadas, nunca reinventadas.
 - **Nada inventado.** Avaliações, números, prêmios, anos, preços, nomes de equipe: só o que a pessoa enviou. O que faltar fica `[CONFIRMAR COM CLIENTE]` no texto. Você **pode** redigir textos de apresentação a partir do que ela contou, mas avise que são sugestões.
 - **Avaliações e depoimentos só reais**, com nome e origem (Google, Instagram, WhatsApp). Sem avaliação real, a seção sai.
-- **Escopo do plano** (PLANOS.md do GabitsDesign-Site): Basic até 5 seções, sem formulário, galeria, abas, depoimentos ou FAQ; Plus uma página, até 10 seções; Pro multipáginas. Pedido fora do plano: avise **antes** de fazer e diga em qual plano cabe. Nunca coloque login, pagamento, agendamento real, mapa incorporado, vídeo ou integração.
+- **Escopo do plano** (`referencias/planos.md`, resumo do PLANOS.md da GabitsDesign): Basic até 5 seções, sem formulário, galeria, abas, depoimentos ou FAQ; Plus uma página, até 10 seções; Pro multipáginas. Pedido fora do plano: avise **antes** de fazer e diga em qual plano cabe. Nunca coloque login, pagamento, agendamento real, mapa incorporado, vídeo ou integração.
 - **Não publicar.** A demo fica em `clientes/<slug>/` no sites-demos. Nada vai para o GabitsDesign-Site. Um artefato privado do Claude para mostrar ao cliente só se a pessoa pedir.
 
 ## Passo a passo
@@ -52,19 +63,19 @@ Siga `referencias/mapa-<plano>.md`, que diz em que arquivo e em que trecho entra
 2. **Dados gerais:** `<body data-…>` (Basic e Plus) ou `assets/config.js` (Pro).
 3. **Nome:** troque em todos os arquivos da pasta: `grep -rl "Nome do Negócio\|Nome da Empresa" clientes/<slug> | xargs sed -i 's/Nome do Negócio/NOME/g; s/Nome da Empresa/NOME/g'`. No Pro, troque também os nomes dos serviços ("Serviço um"…) em todas as páginas.
 4. **Textos:** substitua cada bloco `TROCAR` e apague o comentário `<!-- TROCAR … -->` depois de preencher. Ajuste `<title>`, `description` e `og:*` de cada página.
-5. **Cores e fontes:** edite só o `:root` do CSS. Rode `python3 .claude/skills/demo-cliente/scripts/contraste.py` com os pares de cor (veja o uso no próprio script) e ajuste até todos passarem. Fonte nova: troque o `<link>` do Google Fonts em **todas** as páginas e as variáveis `--f-*`.
+5. **Cores e fontes:** edite só o `:root` do CSS. Rode `python3 <scripts>/contraste.py` com os pares de cor (veja o uso no próprio script) e ajuste até todos passarem. Fonte nova: troque o `<link>` do Google Fonts em **todas** as páginas e as variáveis `--f-*`.
 6. **Logo:** se veio arquivo, salve em `img/logo.<ext>` (Pro: `assets/logo.<ext>`) e troque o bloco `.marca` pelo `<img>` indicado no comentário, no topo e no rodapé. Sem logo, deixe o nome em texto e troque a letra do `.marca-sinal` (Basic/Plus) pela inicial do cliente.
-7. **Fotos:** para cada foto, rode `python3 .claude/skills/demo-cliente/scripts/fotos.py ORIGEM clientes/<slug>/img/NOME.jpg LARGURAxALTURA` (corta no centro e reduz). Escreva um `alt` de verdade, descrevendo a foto. Avise se alguma foto chegou muito pequena (o script mostra).
+7. **Fotos:** para cada foto, rode `python3 <scripts>/fotos.py ORIGEM clientes/<slug>/img/NOME.jpg LARGURAxALTURA` (corta no centro e reduz). Escreva um `alt` de verdade, descrevendo a foto. Avise se alguma foto chegou muito pequena (o script mostra).
 8. **Listas:** duplique ou apague `<li>`, cards, perguntas, pessoas e projetos para bater com o que a pessoa mandou. Seção sem conteúdo real sai inteira, junto com o link do menu.
 9. No Pro, serviço ou projeto a mais: duplique a pasta `servico-um`/`projeto-um`, renomeie e corrija os links (menu, rodapé, listas, "outros serviços", "próximo projeto").
 
 ### 5. Conferir
 
-Rode `node .claude/skills/demo-cliente/scripts/verificar.js clientes/<slug>`. Ele abre todas as páginas no celular (390 px) e no computador (1440 px), procura erro de JavaScript, imagem ou link quebrado, rolagem lateral e restos do template (`TROCAR`, "Nome do Negócio", "R$ 000", "Serviço um"…), e salva capturas. Olhe as capturas da primeira página e corrija o que estiver errado. Restos que forem `[CONFIRMAR COM CLIENTE]` de propósito podem ficar.
+Rode `node <scripts>/verificar.js clientes/<slug>` (precisa do Playwright; sem ele, abra as páginas num navegador e confira à mão, e rode só a busca por restos: `grep -rn "TROCAR\|Nome do Negócio\|Nome da Empresa" clientes/<slug>`). Ele abre todas as páginas no celular (390 px) e no computador (1440 px), procura erro de JavaScript, imagem ou link quebrado, rolagem lateral e restos do template (`TROCAR`, "Nome do Negócio", "R$ 000", "Serviço um"…), e salva capturas. Olhe as capturas da primeira página e corrija o que estiver errado. Restos que forem `[CONFIRMAR COM CLIENTE]` de propósito podem ficar.
 
 ### 6. Salvar e entregar
 
-1. No sites-demos: `git add clientes/<slug> && git commit -m "Demo <Cliente> (<plano>)"` e `git push`.
+1. No sites-demos, na branch `main` (ou na branch que a sessão exigir): `git add clientes/<slug> && git commit -m "Demo <Cliente> (<plano>)"` e `git push`. Sem permissão para enviar, gere um .zip da pasta `clientes/<slug>` e entregue o arquivo.
 2. Responda com: link da pasta no GitHub, uma captura do computador, a **lista de pendências** (`[CONFIRMAR COM CLIENTE]` e fotos que faltaram) e o que ficou de fora por não caber no plano.
 3. Ofereça, em uma linha, publicar como artefato privado para mostrar ao cliente.
 

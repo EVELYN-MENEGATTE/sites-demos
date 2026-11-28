@@ -34,3 +34,5 @@ O que cabe em cada plano está no [PLANOS.md](https://github.com/EVELYN-MENEGATT
 ## Criar uma demo com o Claude
 
 Peça "quero uma demo Plus para o cliente X" (ou Basic, ou Pro). A skill `demo-cliente` (`.claude/skills/demo-cliente/`) faz as perguntas em blocos (identidade, contato, conteúdo, fotos, avaliações), mostra um resumo para aprovação, aplica no template, confere no celular e no computador e salva em `clientes/<slug>/`.
+
+Para usar a skill em qualquer conversa ou pasta, instale o arquivo `instalar/demo-cliente.zip` na sua conta do Claude (claude.ai → Configurações → Capacidades → Skills → enviar skill). Ela acha ou baixa este repositório sozinha.
